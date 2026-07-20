@@ -12,7 +12,7 @@ setwd("D:\\R\\data\\subtypes")
 
 
 #read FASTA file for nucleic acid sequences
-dna <- read.dna( "tick_nt_0.98_al_ORF.fas", format="fasta")
+dna = read.dna( "tick_nt_0.98_al_ORF.fas", format="fasta")
 dna_sl1=dna[1:nrow(dna), seq(from = 1, to = length(dna[1,]), by=1)]
 #calculate pairwise distance, save the result as matrix
 dist_sl1 = dist.gene(dna_sl1, method = "percentage",  pairwise.deletion = TRUE)
@@ -20,9 +20,9 @@ dist_sl1 = dist.gene(dna_sl1, method = "percentage",  pairwise.deletion = TRUE)
 nucl_dist1 <- matrixConvert(dist_sl1, colname = c("sp1", "sp2", "nucl_distance")) #convert matrix to a list of values
 
 #read FASTA file for nucleic acid sequences
-protein=read.aa("tick_aa_0.98_al_ORF.fas", format = "fasta")
+protein=read.phyDat("tick_aa_0.98_al_NS3.fas", format = "fasta", type = "AA")
 #calculate pairwise distance, save the result as matrix
-protein2=as.matrix(dist.hamming(protein))
+protein2=as.matrix(dist.ml(protein))
 #convert  matrix to three column table (id1, id2, amino acid distance)
 prot_dist1 <- matrixConvert(protein2, colname = c("sp1", "sp2", "prot_distance")) 
 
