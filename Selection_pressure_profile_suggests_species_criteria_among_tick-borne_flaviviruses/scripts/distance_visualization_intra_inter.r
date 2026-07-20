@@ -22,7 +22,7 @@ nucl_dist1 <- matrixConvert(dist_sl1, colname = c("sp1", "sp2", "nucl_distance")
 #read FASTA file for nucleic acid sequences
 protein=read.phyDat("tick_aa_0.98_al_ORF.fas", format = "fasta", type = "AA")
 #calculate pairwise distance, save the result as matrix
-protein2=as.matrix(dist.ml(protein))
+protein2=as.matrix(dist.hamming(protein))
 #convert  matrix to three column table (id1, id2, amino acid distance)
 prot_dist1 <- matrixConvert(protein2, colname = c("sp1", "sp2", "prot_distance")) 
 
