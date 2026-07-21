@@ -24,12 +24,12 @@ nt_dist <- matrixConvert(nt_dist, colname = c("id1", "id2", "nt_distance"))
 protein <- read.phyDat("tick_aa_0.98_al_ORF.fas", format = "fasta", type = "AA")
 
 
-# Figure 1A: uncorrected amino acid distances (Hamming distance)
+# Figure 2A: uncorrected amino acid distances (Hamming distance)
 aa_uncorrected <- as.matrix(dist.hamming(protein))
 aa_uncorrected <- matrixConvert(aa_uncorrected, colname = c("id1", "id2", "aa_distance"))
 
 
-# Figure 1B: amino acid distances using Blosum62 model
+# Figure 2B: amino acid distances using Blosum62 model
 aa_blosum62 <- as.matrix(dist.ml(protein, model = "Blosum62"))
 aa_blosum62 <- matrixConvert(aa_blosum62, colname = c("id1", "id2", "aa_distance"))
 
@@ -76,28 +76,28 @@ plot_distance <- function(data, aa_limits, aa_breaks) {
     theme(axis.title = element_text(face = "bold"))
 }
 
-# Figure 1A
-fig1A_data <- prepare_distances(aa_uncorrected)
+# Figure 2A
+fig2A_data <- prepare_distances(aa_uncorrected)
 
-Figure_1A <- plot_distance(fig1A_data,
+Figure_2A <- plot_distance(fig2A_data,
                            aa_limits = c(0,45),
                            aa_breaks = c(12.3,15.1))
 
-Figure_1A
+Figure_2A
 
 
-# Figure 1B
-fig1B_data <- prepare_distances(aa_blosum62)
+# Figure 2B
+fig2B_data <- prepare_distances(aa_blosum62)
 
-Figure_1B <- plot_distance(fig1B_data,
+Figure_2B <- plot_distance(fig2B_data,
                            aa_limits = c(0,65),
                            aa_breaks = c(13.5,16.7))
 
-Figure_1B
+Figure_2B
 
 
 
-# ---------- Figure 2: pairwise dN/dS distribution ----------
+# ---------- Figure 3: pairwise dN/dS distribution ----------
 
 dnds <- read.csv("tick_nt_0.98_al_ORF_codon.fas_dnds.txt")
 
@@ -117,7 +117,7 @@ dnds$comparison <- ifelse(dnds$sp1 == dnds$sp2,
                           "intraspecies",
                           "interspecies")
 
-Figure_2 <- ggplot(dnds, aes(x = dnds_ratio, fill = comparison)) +
+Figure_3 <- ggplot(dnds, aes(x = dnds_ratio, fill = comparison)) +
   geom_histogram(binwidth = 0.001, alpha = 0.8, position = "identity") +
   scale_fill_manual(values = c("intraspecies" = "darkblue",
                                "interspecies" = "darkred")) +
@@ -131,4 +131,4 @@ Figure_2 <- ggplot(dnds, aes(x = dnds_ratio, fill = comparison)) +
   theme(axis.title = element_text(face = "bold"),
         legend.position = "none")
 
-Figure_2
+Figure_3
